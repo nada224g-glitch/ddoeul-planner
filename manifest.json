@@ -1,0 +1,10 @@
+{
+  "name": "또을이 학습 플래너",
+  "short_name": "또을이 플래너",
+  "description": "초등 3학년 또을이의 학습 체크, 학원 일정, 연산 타이머 및 바른생활 스티커 앱",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FFF9F2",
+  "theme_color": "#FF9EB5",
+  "orientation": "portrait"
+}
