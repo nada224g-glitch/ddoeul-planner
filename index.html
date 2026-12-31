@@ -743,13 +743,14 @@
       appId: "1:388397902444:web:801da20f7a6bdbf53cc649"
     };
 
-    const STORAGE_KEY = 'ddoeul_planner_v1';
+    const STORAGE_KEY = 'ddoeul_planner_v2';
     const CHANNEL_NAME = 'ddoeul_planner_sync';
     const FIREBASE_PATH = 'ddoeul_planner_state';
     const channel = (typeof BroadcastChannel !== 'undefined') ? new BroadcastChannel(CHANNEL_NAME) : null;
 
     let firebaseRef = null;
     let isRemoteUpdate = false;
+    let syncTimeoutId = null;
 
     function isFirebaseConfigured() {
       return FIREBASE_CONFIG &&
@@ -780,12 +781,22 @@
           firebase.initializeApp(FIREBASE_CONFIG);
         }
         firebaseRef = firebase.database().ref(FIREBASE_PATH);
-        setSyncPill(true, '● 실시간 공유');
+        setSyncPill(false, '● 연결 중...');
+
+        // 5초 안에 응답이 없으면 안내 문구 전환 (기능은 로컬로 정상 작동)
+        syncTimeoutId = setTimeout(() => {
+          const pill = document.getElementById('syncPill');
+          if (pill && pill.textContent === '● 연결 중...') {
+            setSyncPill(false, '● 기기 저장 (재시도)');
+          }
+        }, 5000);
 
         firebaseRef.on('value', (snapshot) => {
+          if (syncTimeoutId) { clearTimeout(syncTimeoutId); syncTimeoutId = null; }
+          setSyncPill(true, '● 실시간 공유');
           const remote = snapshot.val();
           if (!remote) {
-            firebaseRef.set(state);
+            firebaseRef.set(state).catch(() => {});
             return;
           }
           isRemoteUpdate = true;
@@ -793,7 +804,8 @@
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
           renderAll();
           isRemoteUpdate = false;
-        }, () => {
+        }, (err) => {
+          if (syncTimeoutId) { clearTimeout(syncTimeoutId); syncTimeoutId = null; }
           setSyncPill(false, '● 동기화 오류');
         });
       } catch (e) {
@@ -869,19 +881,34 @@
     }
 
     function normalizeState(parsed) {
+      const safe = parsed && typeof parsed === 'object' ? parsed : {};
+      const days = {};
+      if (safe.days && typeof safe.days === 'object') {
+        Object.keys(safe.days).forEach(k => {
+          const d = safe.days[k];
+          if (d && typeof d === 'object') {
+            days[k] = {
+              tasks: (d.tasks && typeof d.tasks === 'object') ? d.tasks : {},
+              academies: (d.academies && typeof d.academies === 'object') ? d.academies : {},
+              habits: (d.habits && typeof d.habits === 'object') ? d.habits : {},
+              momStamp: !!d.momStamp
+            };
+          }
+        });
+      }
       return {
         ...getDefaultState(),
-        ...parsed,
-        habits: Array.isArray(parsed.habits) && parsed.habits.length ? parsed.habits : DEFAULT_HABITS.map(h => ({ ...h })),
-        rewards: Array.isArray(parsed.rewards) ? parsed.rewards : DEFAULT_REWARDS.map(r => ({ ...r })),
-        messages: Array.isArray(parsed.messages) ? parsed.messages : [],
-        days: parsed.days || {}
+        ...safe,
+        habits: Array.isArray(safe.habits) && safe.habits.length ? safe.habits : DEFAULT_HABITS.map(h => ({ ...h })),
+        rewards: Array.isArray(safe.rewards) ? safe.rewards : DEFAULT_REWARDS.map(r => ({ ...r })),
+        messages: Array.isArray(safe.messages) ? safe.messages : [],
+        days
       };
     }
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('ddoeul_planner_v1');
         if (!raw) return getDefaultState();
         return normalizeState(JSON.parse(raw));
       } catch (e) {
@@ -927,10 +954,17 @@
     }
 
     function getDayData(dateStr) {
-      if (!state.days[dateStr]) {
+      if (!state.days || typeof state.days !== 'object') {
+        state.days = {};
+      }
+      if (!state.days[dateStr] || typeof state.days[dateStr] !== 'object') {
         state.days[dateStr] = { tasks: {}, academies: {}, habits: {}, momStamp: false };
       }
-      return state.days[dateStr];
+      const d = state.days[dateStr];
+      if (!d.tasks || typeof d.tasks !== 'object') d.tasks = {};
+      if (!d.academies || typeof d.academies !== 'object') d.academies = {};
+      if (!d.habits || typeof d.habits !== 'object') d.habits = {};
+      return d;
     }
 
     function getTasksForDate(dateStr) {
