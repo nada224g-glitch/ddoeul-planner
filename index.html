@@ -30,7 +30,22 @@
       --radius: 20px;
     }
 
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+    input, textarea {
+      -webkit-user-select: text;
+      -moz-user-select: text;
+      -ms-user-select: text;
+      user-select: text;
+      -webkit-touch-callout: default;
+    }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
@@ -46,7 +61,6 @@
       padding: 12px 14px 20px;
     }
 
-    /* Mom Mode Banner */
     .mom-banner {
       display: none;
       background: linear-gradient(135deg, #FFF0F4, #FFE4EC);
@@ -70,7 +84,6 @@
     }
     .mom-banner-btns { display: flex; gap: 6px; flex-wrap: wrap; }
 
-    /* Header */
     .header {
       display: flex;
       align-items: center;
@@ -99,6 +112,11 @@
       background: #E8FBF4;
       color: var(--mint-dark);
       border: 1px solid #C6F1E2;
+    }
+    .sync-pill.offline {
+      background: #FFF3CC;
+      color: #A66E00;
+      border-color: #FFE082;
     }
     .btn {
       border: none;
@@ -137,7 +155,6 @@
       color: #fff;
     }
 
-    /* Sparkle Animations */
     @keyframes sparkleGlow {
       0%, 100% { box-shadow: 0 0 0 0 rgba(255, 193, 7, 0.7), 0 0 12px rgba(255, 107, 154, 0.75); transform: scale(1); }
       50% { box-shadow: 0 0 0 6px rgba(255, 193, 7, 0.0), 0 0 18px rgba(255, 107, 154, 0.95); transform: scale(1.04); }
@@ -165,7 +182,6 @@
       margin-left: 3px;
     }
 
-    /* Date Bar */
     .date-bar {
       display: flex;
       align-items: center;
@@ -203,7 +219,6 @@
       font-weight: 800;
     }
 
-    /* Cards */
     .card {
       background: var(--card);
       border-radius: var(--radius);
@@ -232,7 +247,6 @@
       font-weight: 700;
     }
 
-    /* Avatar Growth Card */
     .avatar-card {
       background: linear-gradient(135deg, #FFF5F8 0%, #FFF9E6 100%);
       display: flex;
@@ -275,11 +289,7 @@
       background: #FFF3CC;
       color: #A66E00;
     }
-    .avatar-name {
-      font-size: 16px;
-      font-weight: 900;
-      margin-bottom: 6px;
-    }
+    .avatar-name { font-size: 16px; font-weight: 900; margin-bottom: 6px; }
     .progress-track {
       width: 100%;
       height: 10px;
@@ -302,12 +312,7 @@
       margin-top: 4px;
     }
 
-    /* Academy Grid */
-    .academy-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .academy-grid { display: flex; flex-wrap: wrap; gap: 8px; }
     .academy-chip {
       border: 1.5px solid var(--border);
       background: #FFFCFA;
@@ -328,396 +333,156 @@
       color: var(--mint-dark);
     }
 
-    /* Progress Summary */
-    .summary-row {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-    .ring-wrap {
-      position: relative;
-      width: 72px;
-      height: 72px;
-      flex-shrink: 0;
-    }
+    .summary-row { display: flex; align-items: center; gap: 14px; }
+    .ring-wrap { position: relative; width: 72px; height: 72px; flex-shrink: 0; }
     .ring-text {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-size: 15px;
-      font-weight: 900;
-      color: var(--pink-dark);
-      line-height: 1.1;
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; font-size: 15px;
+      font-weight: 900; color: var(--pink-dark); line-height: 1.1;
     }
-    .ring-text span {
-      font-size: 10px;
-      color: var(--muted);
-      font-weight: 700;
-    }
+    .ring-text span { font-size: 10px; color: var(--muted); font-weight: 700; }
 
-    /* Study Checklist */
     .task-list { display: flex; flex-direction: column; gap: 8px; }
     .task-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 11px 12px;
-      border-radius: 14px;
-      border: 1.5px solid var(--border);
-      background: #FFFCFA;
-      cursor: pointer;
-      transition: all 0.15s;
+      display: flex; align-items: center; gap: 10px; padding: 11px 12px;
+      border-radius: 14px; border: 1.5px solid var(--border);
+      background: #FFFCFA; cursor: pointer; transition: all 0.15s;
     }
-    .task-item.done {
-      background: #F4FBF8;
-      border-color: #BFEBD9;
-    }
+    .task-item.done { background: #F4FBF8; border-color: #BFEBD9; }
     .task-check {
-      width: 24px;
-      height: 24px;
-      border-radius: 8px;
-      border: 2px solid #D9C9C0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 14px;
-      font-weight: 900;
-      color: #fff;
-      flex-shrink: 0;
-      background: #fff;
+      width: 24px; height: 24px; border-radius: 8px; border: 2px solid #D9C9C0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; font-weight: 900; color: #fff; flex-shrink: 0; background: #fff;
     }
-    .task-item.done .task-check {
-      background: var(--mint-dark);
-      border-color: var(--mint-dark);
-    }
+    .task-item.done .task-check { background: var(--mint-dark); border-color: var(--mint-dark); }
     .task-body { flex: 1; min-width: 0; }
-    .task-cat {
-      font-size: 10px;
-      font-weight: 800;
-      color: var(--pink-dark);
-      margin-bottom: 2px;
-    }
-    .task-title {
-      font-size: 14px;
-      font-weight: 800;
-    }
-    .task-item.done .task-title {
-      text-decoration: line-through;
-      color: var(--muted);
-    }
+    .task-cat { font-size: 10px; font-weight: 800; color: var(--pink-dark); margin-bottom: 2px; }
+    .task-title { font-size: 14px; font-weight: 800; }
+    .task-item.done .task-title { text-decoration: line-through; color: var(--muted); }
     .timer-shortcut {
-      border: none;
-      background: #FFF3CC;
-      color: #9A6700;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 6px 8px;
-      border-radius: 10px;
-      cursor: pointer;
-      flex-shrink: 0;
+      border: none; background: #FFF3CC; color: #9A6700; font-size: 11px;
+      font-weight: 800; padding: 6px 8px; border-radius: 10px; cursor: pointer; flex-shrink: 0;
     }
 
-    /* Mom Stamp */
     .stamp-btn {
-      width: 100%;
-      padding: 13px;
-      border-radius: 16px;
-      border: 2px dashed var(--pink);
-      background: #FFF5F8;
-      color: var(--pink-dark);
-      font-size: 15px;
-      font-weight: 900;
-      cursor: pointer;
-      margin-top: 10px;
+      width: 100%; padding: 13px; border-radius: 16px; border: 2px dashed var(--pink);
+      background: #FFF5F8; color: var(--pink-dark); font-size: 15px; font-weight: 900;
+      cursor: pointer; margin-top: 10px;
     }
     .stamp-btn.stamped {
-      border-style: solid;
-      background: linear-gradient(135deg, #FF9EB5, #FFD166);
-      color: #fff;
-      border-color: transparent;
+      border-style: solid; background: linear-gradient(135deg, #FF9EB5, #FFD166);
+      color: #fff; border-color: transparent;
     }
 
-    /* Quick Message Box */
     .msg-card {
       background: linear-gradient(135deg, #FFF5F8, #FFFFFF);
       border: 1.5px solid #FFD6E2;
     }
-    .msg-input-row {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
+    .msg-input-row { display: flex; gap: 8px; align-items: center; }
     .input, .textarea {
-      width: 100%;
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 9px 11px;
-      font-size: 13px;
-      font-family: inherit;
-      color: var(--text);
-      background: #fff;
-      outline: none;
+      width: 100%; border: 1.5px solid var(--border); border-radius: 12px;
+      padding: 9px 11px; font-size: 13px; font-family: inherit;
+      color: var(--text); background: #fff; outline: none;
     }
     .input:focus, .textarea:focus { border-color: var(--pink); }
 
-    /* Habit Stickers */
     .habit-list { display: flex; flex-direction: column; gap: 8px; }
     .habit-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 10px 12px;
-      border-radius: 14px;
-      background: #FFFCFA;
-      border: 1.5px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; padding: 10px 12px; border-radius: 14px;
+      background: #FFFCFA; border: 1.5px solid var(--border);
     }
     .habit-text { font-size: 13px; font-weight: 800; flex: 1; }
     .habit-actions { display: flex; align-items: center; gap: 6px; }
-    .habit-count {
-      min-width: 24px;
-      text-align: center;
-      font-size: 13px;
-      font-weight: 900;
-      color: var(--muted);
-    }
-    .habit-btn {
-      border: none;
-      border-radius: 10px;
-      padding: 6px 10px;
-      font-size: 12px;
-      font-weight: 900;
-      cursor: pointer;
-    }
+    .habit-count { min-width: 24px; text-align: center; font-size: 13px; font-weight: 900; color: var(--muted); }
+    .habit-btn { border: none; border-radius: 10px; padding: 6px 10px; font-size: 12px; font-weight: 900; cursor: pointer; }
     .habit-plus { background: #E8FBF4; color: var(--mint-dark); }
     .habit-minus { background: #FFE8E8; color: var(--danger); }
 
-    /* Tabs */
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
 
-    /* Timer Tab */
     .timer-display {
-      text-align: center;
-      font-size: 56px;
-      font-weight: 900;
-      letter-spacing: 2px;
-      color: var(--pink-dark);
-      margin: 18px 0;
-      font-variant-numeric: tabular-nums;
+      text-align: center; font-size: 56px; font-weight: 900; letter-spacing: 2px;
+      color: var(--pink-dark); margin: 18px 0; font-variant-numeric: tabular-nums;
     }
-    .book-pills {
-      display: flex;
-      gap: 8px;
-      justify-content: center;
-      margin-bottom: 12px;
-    }
+    .book-pills { display: flex; gap: 8px; justify-content: center; margin-bottom: 12px; }
     .book-pill {
-      border: 1.5px solid var(--border);
-      background: #fff;
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 13px;
-      cursor: pointer;
+      border: 1.5px solid var(--border); background: #fff; padding: 8px 16px;
+      border-radius: 999px; font-weight: 800; font-size: 13px; cursor: pointer;
     }
-    .book-pill.active {
-      background: var(--pink-dark);
-      color: #fff;
-      border-color: var(--pink-dark);
-    }
+    .book-pill.active { background: var(--pink-dark); color: #fff; border-color: var(--pink-dark); }
     .timer-controls { display: flex; gap: 8px; justify-content: center; }
 
-    /* Messages Tab */
     .chat-list { display: flex; flex-direction: column; gap: 10px; max-height: 400px; overflow-y: auto; padding: 4px 2px; }
-    .bubble {
-      max-width: 85%;
-      padding: 10px 13px;
-      border-radius: 16px;
-      font-size: 13px;
-      line-height: 1.45;
-      position: relative;
-    }
-    .bubble.ddoeul {
-      align-self: flex-start;
-      background: #FFF0F4;
-      border: 1px solid #FFD6E2;
-      border-bottom-left-radius: 4px;
-    }
-    .bubble.mom {
-      align-self: flex-end;
-      background: #E8FBF4;
-      border: 1px solid #BCEBD9;
-      border-bottom-right-radius: 4px;
-    }
-    .bubble-meta {
-      font-size: 10px;
-      color: var(--muted);
-      margin-top: 4px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
+    .bubble { max-width: 85%; padding: 10px 13px; border-radius: 16px; font-size: 13px; line-height: 1.45; position: relative; }
+    .bubble.ddoeul { align-self: flex-start; background: #FFF0F4; border: 1px solid #FFD6E2; border-bottom-left-radius: 4px; }
+    .bubble.mom { align-self: flex-end; background: #E8FBF4; border: 1px solid #BCEBD9; border-bottom-right-radius: 4px; }
+    .bubble-meta { font-size: 10px; color: var(--muted); margin-top: 4px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 
-    /* Stats Tab */
-    .week-bars {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 6px;
-      align-items: end;
-      height: 120px;
-      margin-top: 10px;
-    }
+    .week-bars { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; align-items: end; height: 120px; margin-top: 10px; }
     .bar-col { display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; gap: 4px; }
-    .bar-track {
-      width: 100%;
-      max-width: 24px;
-      height: 82px;
-      background: #F4ECE7;
-      border-radius: 8px;
-      display: flex;
-      align-items: flex-end;
-      overflow: hidden;
-    }
-    .bar-fill {
-      width: 100%;
-      background: linear-gradient(180deg, var(--pink), var(--mint));
-      border-radius: 8px;
-      transition: height 0.3s;
-    }
+    .bar-track { width: 100%; max-width: 24px; height: 82px; background: #F4ECE7; border-radius: 8px; display: flex; align-items: flex-end; overflow: hidden; }
+    .bar-fill { width: 100%; background: linear-gradient(180deg, var(--pink), var(--mint)); border-radius: 8px; transition: height 0.3s; }
     .bar-label { font-size: 11px; font-weight: 800; color: var(--muted); }
     .bar-pct { font-size: 10px; font-weight: 800; color: var(--text); }
 
-    .cal-grid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 5px;
-      margin-top: 8px;
-    }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-top: 8px; }
     .cal-head { text-align: center; font-size: 11px; font-weight: 800; color: var(--muted); padding-bottom: 4px; }
     .cal-day {
-      aspect-ratio: 1;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 11px;
-      font-weight: 800;
-      background: #F8F3EF;
-      color: var(--text);
+      aspect-ratio: 1; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 800; background: #F8F3EF; color: var(--text);
     }
     .cal-day.lv1 { background: #FFE6ED; }
     .cal-day.lv2 { background: #FFB8CB; color: #fff; }
     .cal-day.lv3 { background: #43B093; color: #fff; }
     .cal-day.empty { background: transparent; }
 
-    /* Reward List */
     .reward-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: #FFFCFA;
-      border: 1.5px solid var(--border);
-      margin-bottom: 8px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 12px; border-radius: 12px; background: #FFFCFA;
+      border: 1.5px solid var(--border); margin-bottom: 8px;
     }
 
-    /* Bottom Nav */
     .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: rgba(255,255,255,0.96);
-      backdrop-filter: blur(8px);
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: center;
-      z-index: 40;
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border); display: flex; justify-content: center; z-index: 40;
     }
     .bottom-nav-inner {
-      width: 100%;
-      max-width: 480px;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      width: 100%; max-width: 480px; display: grid; grid-template-columns: repeat(4, 1fr);
       padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
     }
     .nav-btn {
-      border: none;
-      background: transparent;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      padding: 6px 4px;
-      border-radius: 12px;
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 800;
-      cursor: pointer;
-      position: relative;
+      border: none; background: transparent; display: flex; flex-direction: column;
+      align-items: center; gap: 2px; padding: 6px 4px; border-radius: 12px;
+      color: var(--muted); font-size: 11px; font-weight: 800; cursor: pointer; position: relative;
     }
-    .nav-btn.active {
-      color: var(--pink-dark);
-      background: #FFF2F6;
-    }
+    .nav-btn.active { color: var(--pink-dark); background: #FFF2F6; }
     .nav-icon { font-size: 19px; line-height: 1.1; }
     .nav-badge {
-      position: absolute;
-      top: 2px;
-      right: 16px;
-      background: var(--danger);
-      color: #fff;
-      font-size: 9px;
-      font-weight: 900;
-      min-width: 16px;
-      height: 16px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0 4px;
+      position: absolute; top: 2px; right: 16px; background: var(--danger); color: #fff;
+      font-size: 9px; font-weight: 900; min-width: 16px; height: 16px;
+      border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; padding: 0 4px;
     }
 
-    /* Confetti */
     .confetti-piece {
-      position: fixed;
-      width: 9px;
-      height: 9px;
-      border-radius: 2px;
-      z-index: 9999;
-      pointer-events: none;
-      animation: confettiFall 0.9s ease-out forwards;
+      position: fixed; width: 9px; height: 9px; border-radius: 2px;
+      z-index: 9999; pointer-events: none; animation: confettiFall 0.9s ease-out forwards;
     }
     @keyframes confettiFall {
       0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
       100% { transform: translate(var(--dx), var(--dy)) rotate(540deg); opacity: 0; }
     }
 
-    /* Modal */
     .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(58, 50, 56, 0.45);
-      z-index: 100;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
+      display: none; position: fixed; inset: 0; background: rgba(58, 50, 56, 0.45);
+      z-index: 100; align-items: center; justify-content: center; padding: 16px;
     }
     .modal-backdrop.open { display: flex; }
     .modal {
-      width: 100%;
-      max-width: 340px;
-      background: #fff;
-      border-radius: 22px;
-      padding: 18px;
-      box-shadow: 0 12px 32px rgba(0,0,0,0.18);
+      width: 100%; max-width: 340px; background: #fff; border-radius: 22px;
+      padding: 18px; box-shadow: 0 12px 32px rgba(0,0,0,0.18);
     }
     .modal-title { font-size: 16px; font-weight: 900; margin-bottom: 10px; }
     .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px; }
@@ -725,19 +490,10 @@
     .add-row { display: flex; gap: 6px; margin-top: 10px; }
     .hidden { display: none !important; }
     .toast {
-      position: fixed;
-      top: 18px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #3A3238;
-      color: #fff;
-      padding: 9px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      z-index: 200;
-      display: none;
-      box-shadow: var(--shadow);
+      position: fixed; top: 18px; left: 50%; transform: translateX(-50%);
+      background: #3A3238; color: #fff; padding: 9px 16px; border-radius: 999px;
+      font-size: 13px; font-weight: 700; z-index: 200; display: none; box-shadow: var(--shadow);
+      max-width: 90%; text-align: center;
     }
     .toast.show { display: block; }
   </style>
@@ -746,7 +502,6 @@
   <div id="toast" class="toast"></div>
 
   <div class="container">
-    <!-- Mom Mode Dedicated Banner -->
     <div id="momBanner" class="mom-banner">
       <div class="mom-banner-title">🔓 엄마 모드 ON</div>
       <div class="mom-banner-btns">
@@ -755,11 +510,10 @@
       </div>
     </div>
 
-    <!-- Header -->
     <div class="header">
       <div class="brand">🌟 또을이 플래너</div>
       <div class="header-actions">
-        <span class="sync-pill">● 자동 저장</span>
+        <span id="syncPill" class="sync-pill offline">● 연결 중...</span>
         <button id="momToggleBtn" class="mom-toggle" onclick="handleMomToggleClick()">
           <span id="momToggleLabel">🔒 엄마 모드</span>
           <span id="momBtnBadge" class="badge hidden">0</span>
@@ -767,7 +521,6 @@
       </div>
     </div>
 
-    <!-- Date Selector -->
     <div class="date-bar">
       <button class="date-btn" onclick="changeDate(-1)">‹</button>
       <div class="date-label">
@@ -777,9 +530,7 @@
       <button class="date-btn" onclick="changeDate(1)">›</button>
     </div>
 
-    <!-- TAB 1: HOME -->
     <section id="tab-home" class="tab-panel active">
-      <!-- Avatar Card -->
       <div class="card avatar-card">
         <div class="avatar-box" id="avatarEmoji">🥚</div>
         <div class="avatar-info">
@@ -798,7 +549,6 @@
         </div>
       </div>
 
-      <!-- Academy Schedule -->
       <div class="card">
         <div class="card-header">
           <div class="card-title">🎒 오늘의 학원 일정</div>
@@ -807,7 +557,6 @@
         <div id="academyGrid" class="academy-grid"></div>
       </div>
 
-      <!-- Daily Progress Summary -->
       <div class="card">
         <div class="summary-row">
           <div class="ring-wrap">
@@ -830,11 +579,10 @@
         </div>
       </div>
 
-      <!-- Study Checklist -->
       <div class="card">
         <div class="card-header">
           <div class="card-title">✅ 오늘의 공부 체크리스트</div>
-          <div class="card-sub">체크할 때마다 ⭐ +1</div>
+          <div class="card-sub">1분당 최대 3건 체크</div>
         </div>
         <div id="taskList" class="task-list"></div>
         <button id="momStampBtn" class="stamp-btn" onclick="toggleMomStamp()">
@@ -842,7 +590,6 @@
         </button>
       </div>
 
-      <!-- Quick Talk to Mom -->
       <div id="quickMsgCard" class="card msg-card">
         <div class="card-header">
           <div class="card-title">💌 엄마에게 말하기 <span id="momReplyAlert" class="badge hidden">답장!</span></div>
@@ -854,7 +601,6 @@
         </div>
       </div>
 
-      <!-- Habit Stickers -->
       <div class="card">
         <div class="card-header">
           <div class="card-title">🌱 바른생활 +/- 스티커</div>
@@ -862,7 +608,6 @@
         </div>
         <div id="habitList" class="habit-list"></div>
 
-        <!-- Mom Mode Add Habit -->
         <div id="momHabitAddBox" class="hidden" style="margin-top:12px; padding-top:10px; border-top:1px dashed var(--border);">
           <div style="font-size:12px;font-weight:800;color:var(--pink-dark);margin-bottom:6px;">엄마 모드: 바른생활 항목 추가</div>
           <div class="add-row">
@@ -874,7 +619,6 @@
       </div>
     </section>
 
-    <!-- TAB 2: TIMER -->
     <section id="tab-timer" class="tab-panel">
       <div class="card" style="text-align:center;">
         <div class="card-title" style="justify-content:center;margin-bottom:8px;">⏱ 연산 4분 집중 타이머</div>
@@ -892,7 +636,6 @@
       </div>
     </section>
 
-    <!-- TAB 3: MESSAGES -->
     <section id="tab-messages" class="tab-panel">
       <div class="card">
         <div class="card-header">
@@ -907,7 +650,6 @@
       </div>
     </section>
 
-    <!-- TAB 4: STATS & REWARDS -->
     <section id="tab-stats" class="tab-panel">
       <div class="card">
         <div class="card-title">📊 주간 공부 달성률</div>
@@ -941,7 +683,6 @@
     </section>
   </div>
 
-  <!-- Bottom Navigation -->
   <nav class="bottom-nav">
     <div class="bottom-nav-inner">
       <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">
@@ -964,7 +705,6 @@
     </div>
   </nav>
 
-  <!-- PIN Modal -->
   <div id="pinModal" class="modal-backdrop">
     <div class="modal">
       <div class="modal-title">🔒 엄마 모드 비밀번호</div>
@@ -977,7 +717,6 @@
     </div>
   </div>
 
-  <!-- PIN Change Modal -->
   <div id="pinChangeModal" class="modal-backdrop">
     <div class="modal">
       <div class="modal-title">🔑 비밀번호(PIN) 변경</div>
@@ -990,10 +729,100 @@
     </div>
   </div>
 
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
   <script>
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyBgEsxtZX0DcxQoJpNtuUEZD6sO35vu4_Q",
+      authDomain: "ddoeul-planner.firebaseapp.com",
+      databaseURL: "https://ddoeul-planner-default-rtdb.firebaseio.com",
+      projectId: "ddoeul-planner",
+      storageBucket: "ddoeul-planner.firebasestorage.app",
+      messagingSenderId: "388397902444",
+      appId: "1:388397902444:web:801da20f7a6bdbf53cc649"
+    };
+
     const STORAGE_KEY = 'ddoeul_planner_v1';
     const CHANNEL_NAME = 'ddoeul_planner_sync';
+    const FIREBASE_PATH = 'ddoeul_planner_state';
     const channel = (typeof BroadcastChannel !== 'undefined') ? new BroadcastChannel(CHANNEL_NAME) : null;
+
+    let firebaseRef = null;
+    let isRemoteUpdate = false;
+
+    function isFirebaseConfigured() {
+      return FIREBASE_CONFIG &&
+        FIREBASE_CONFIG.apiKey &&
+        !FIREBASE_CONFIG.apiKey.includes('YOUR_') &&
+        FIREBASE_CONFIG.databaseURL &&
+        !FIREBASE_CONFIG.databaseURL.includes('YOUR_');
+    }
+
+    function setSyncPill(connected, text) {
+      const pill = document.getElementById('syncPill');
+      if (!pill) return;
+      pill.textContent = text;
+      pill.classList.toggle('offline', !connected);
+    }
+
+    function initFirebaseSync() {
+      if (!isFirebaseConfigured()) {
+        setSyncPill(false, '● 기기 저장');
+        return;
+      }
+      if (typeof firebase === 'undefined') {
+        setSyncPill(false, '● 연결 대기');
+        return;
+      }
+      try {
+        if (!firebase.apps.length) {
+          firebase.initializeApp(FIREBASE_CONFIG);
+        }
+        firebaseRef = firebase.database().ref(FIREBASE_PATH);
+        setSyncPill(true, '● 실시간 공유');
+
+        firebaseRef.on('value', (snapshot) => {
+          const remote = snapshot.val();
+          if (!remote) {
+            firebaseRef.set(state);
+            return;
+          }
+          isRemoteUpdate = true;
+          state = normalizeState(remote);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          renderAll();
+          isRemoteUpdate = false;
+        }, () => {
+          setSyncPill(false, '● 동기화 오류');
+        });
+      } catch (e) {
+        setSyncPill(false, '● 연결 실패');
+      }
+    }
+
+    const CHECK_LIMIT_MAX = 3;
+    const CHECK_LIMIT_WINDOW = 60000;
+
+    function canCheckNow() {
+      if (momMode) return true;
+      const now = Date.now();
+      let times = [];
+      try {
+        times = JSON.parse(localStorage.getItem('ddoeul_check_times') || '[]');
+      } catch (e) {
+        times = [];
+      }
+      times = times.filter(t => now - t < CHECK_LIMIT_WINDOW);
+      if (times.length >= CHECK_LIMIT_MAX) {
+        const waitSec = Math.ceil((CHECK_LIMIT_WINDOW - (now - times[0])) / 1000);
+        showToast(`천천히 공부하고 체크해요! (${waitSec}초 뒤에 다시 할 수 있어요)`);
+        return false;
+      }
+      times.push(now);
+      localStorage.setItem('ddoeul_check_times', JSON.stringify(times));
+      return true;
+    }
 
     const LEVELS = [
       { lv: 1, name: '반짝이는 알', emoji: '🥚', min: 0, max: 15 },
@@ -1039,19 +868,22 @@
       };
     }
 
+    function normalizeState(parsed) {
+      return {
+        ...getDefaultState(),
+        ...parsed,
+        habits: Array.isArray(parsed.habits) && parsed.habits.length ? parsed.habits : DEFAULT_HABITS.map(h => ({ ...h })),
+        rewards: Array.isArray(parsed.rewards) ? parsed.rewards : DEFAULT_REWARDS.map(r => ({ ...r })),
+        messages: Array.isArray(parsed.messages) ? parsed.messages : [],
+        days: parsed.days || {}
+      };
+    }
+
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return getDefaultState();
-        const parsed = JSON.parse(raw);
-        return {
-          ...getDefaultState(),
-          ...parsed,
-          habits: Array.isArray(parsed.habits) && parsed.habits.length ? parsed.habits : DEFAULT_HABITS.map(h => ({ ...h })),
-          rewards: Array.isArray(parsed.rewards) ? parsed.rewards : DEFAULT_REWARDS.map(r => ({ ...r })),
-          messages: Array.isArray(parsed.messages) ? parsed.messages : [],
-          days: parsed.days || {}
-        };
+        return normalizeState(JSON.parse(raw));
       } catch (e) {
         return getDefaultState();
       }
@@ -1066,12 +898,17 @@
       if (broadcast && channel) {
         channel.postMessage({ type: 'SYNC', state });
       }
+      if (broadcast && firebaseRef && !isRemoteUpdate) {
+        firebaseRef.set(state).catch(() => {
+          setSyncPill(false, '● 저장 오류');
+        });
+      }
     }
 
     if (channel) {
       channel.onmessage = (ev) => {
         if (ev.data && ev.data.type === 'SYNC' && ev.data.state) {
-          state = ev.data.state;
+          state = normalizeState(ev.data.state);
           renderAll();
         }
       };
@@ -1120,7 +957,6 @@
       let total = 0;
       const habitMap = {};
       state.habits.forEach(h => { habitMap[h.id] = h.pts; });
-
       Object.keys(state.days).forEach(dateStr => {
         const d = state.days[dateStr];
         if (!d) return;
@@ -1144,7 +980,7 @@
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(el._t);
-      el._t = setTimeout(() => el.classList.remove('show'), 1900);
+      el._t = setTimeout(() => el.classList.remove('show'), 2200);
     }
 
     function playChime() {
@@ -1181,7 +1017,6 @@
       }
     }
 
-    // Mom Mode Toggle
     function handleMomToggleClick() {
       if (momMode) {
         exitMomMode();
@@ -1236,7 +1071,6 @@
     function openModal(id) { document.getElementById(id).classList.add('open'); }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
-    // Date navigation
     function changeDate(delta) {
       const d = parseDateStr(currentDateStr);
       d.setDate(d.getDate() + delta);
@@ -1244,7 +1078,6 @@
       renderAll();
     }
 
-    // Tabs
     function switchTab(tab) {
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
@@ -1254,10 +1087,12 @@
       if (tab === 'messages') renderMessages();
     }
 
-    // Tasks / Academies / Habits
     function toggleTask(id, ev) {
       const d = getDayData(currentDateStr);
-      d.tasks[id] = !d.tasks[id];
+      const willCheck = !d.tasks[id];
+      if (willCheck && !canCheckNow()) return;
+
+      d.tasks[id] = willCheck;
       saveState();
       if (d.tasks[id]) {
         playChime();
@@ -1268,7 +1103,10 @@
 
     function toggleAcademy(name, ev) {
       const d = getDayData(currentDateStr);
-      d.academies[name] = !d.academies[name];
+      const willCheck = !d.academies[name];
+      if (willCheck && !canCheckNow()) return;
+
+      d.academies[name] = willCheck;
       saveState();
       if (d.academies[name]) {
         playChime();
@@ -1347,7 +1185,6 @@
       showToast('모든 기록이 초기화되었습니다.');
     }
 
-    // Messages
     function sendQuickMessage() {
       const input = document.getElementById('quickMsgInput');
       const text = input.value.trim();
@@ -1391,7 +1228,6 @@
       renderAll();
     }
 
-    // Timer
     let timerBook = 1;
     let timerSec = 240;
     let timerInterval = null;
@@ -1447,9 +1283,7 @@
       updateTimerDisplay();
     }
 
-    // Renderers
     function renderAll() {
-      // Mom mode UI
       const banner = document.getElementById('momBanner');
       const toggleBtn = document.getElementById('momToggleBtn');
       const toggleLabel = document.getElementById('momToggleLabel');
@@ -1460,7 +1294,6 @@
       document.getElementById('momRewardAddBox').classList.toggle('hidden', !momMode);
       document.getElementById('momResetBox').classList.toggle('hidden', !momMode);
 
-      // Unread notifications
       const unreadFromDdoeul = state.messages.filter(m => m.sender === 'ddoeul' && !m.read).length;
       const unreadFromMom = state.messages.filter(m => m.sender === 'mom' && !m.read).length;
 
@@ -1497,13 +1330,11 @@
         momReplyAlert.classList.add('hidden');
       }
 
-      // Date Label
       const dObj = parseDateStr(currentDateStr);
       const dayNames = ['일', '월', '화', '수', '목', '금', '토'];
       document.getElementById('dateLabelText').textContent = `${dObj.getMonth() + 1}/${dObj.getDate()} (${dayNames[dObj.getDay()]})`;
       document.getElementById('todayChip').style.display = (currentDateStr === toDateStr(new Date())) ? 'inline-block' : 'none';
 
-      // Avatar Growth
       const totalStars = computeTotalStars();
       let curLv = LEVELS[0];
       for (const lv of LEVELS) {
@@ -1521,7 +1352,6 @@
 
       const dayData = getDayData(currentDateStr);
 
-      // Academies
       const acads = ACADEMY_BY_DAY[dObj.getDay()] || [];
       const acadGrid = document.getElementById('academyGrid');
       if (!acads.length) {
@@ -1533,7 +1363,6 @@
         }).join('');
       }
 
-      // Tasks
       const tasks = getTasksForDate(currentDateStr);
       const taskList = document.getElementById('taskList');
       let doneTasks = 0;
@@ -1552,7 +1381,6 @@
         `;
       }).join('');
 
-      // Ring Summary
       const doneAcads = acads.filter(a => dayData.academies[a]).length;
       const pct = tasks.length ? Math.round((doneTasks / tasks.length) * 100) : 0;
       const dash = 188.5 - (188.5 * pct / 100);
@@ -1564,12 +1392,10 @@
         pct === 100 ? '와아! 오늘 공부 완벽 클리어! 🎉' :
         pct >= 50 ? '잘하고 있어! 절반 넘었다! 💪' : '오늘도 화이팅! 시작해 볼까?';
 
-      // Mom Stamp
       const stampBtn = document.getElementById('momStampBtn');
       stampBtn.classList.toggle('stamped', !!dayData.momStamp);
       stampBtn.textContent = dayData.momStamp ? '💮 엄마 확인 완료! (+3⭐ 적립됨)' : '💮 엄마 확인 도장 받기 (+3⭐)';
 
-      // Habits
       const habitList = document.getElementById('habitList');
       habitList.innerHTML = state.habits.map(h => {
         const cnt = dayData.habits[h.id] || 0;
@@ -1640,7 +1466,6 @@
     }
 
     function renderStats() {
-      // Weekly bars (last 7 days ending currentDateStr)
       const bars = [];
       const dayNames = ['일', '월', '화', '수', '목', '금', '토'];
       for (let i = 6; i >= 0; i--) {
@@ -1658,7 +1483,6 @@
       }
       document.getElementById('weekBars').innerHTML = bars.join('');
 
-      // Monthly calendar
       const ref = parseDateStr(currentDateStr);
       const y = ref.getFullYear();
       const m = ref.getMonth();
@@ -1675,7 +1499,15 @@
       document.getElementById('calGrid').innerHTML = html;
     }
 
+    document.addEventListener('contextmenu', function (e) {
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+      if (tag !== 'input' && tag !== 'textarea') {
+        e.preventDefault();
+      }
+    });
+
     renderAll();
+    initFirebaseSync();
   </script>
 </body>
 </html>
