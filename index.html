@@ -39,7 +39,7 @@
       user-select: none;
       -webkit-touch-callout: none;
     }
-    input, textarea {
+    input, textarea, select {
       -webkit-user-select: text;
       -moz-user-select: text;
       -ms-user-select: text;
@@ -83,6 +83,20 @@
       gap: 5px;
     }
     .mom-banner-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .lock-banner {
+      display: none;
+      background: #FFF7E0;
+      border: 1.5px solid #FFD166;
+      color: #8A5A00;
+      border-radius: 14px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      text-align: center;
+    }
+    .lock-banner.show { display: block; }
 
     .header {
       display: flex;
@@ -332,6 +346,7 @@
       border-color: var(--mint-dark);
       color: var(--mint-dark);
     }
+    .academy-chip.locked { opacity: 0.72; }
 
     .summary-row { display: flex; align-items: center; gap: 14px; }
     .ring-wrap { position: relative; width: 72px; height: 72px; flex-shrink: 0; }
@@ -349,6 +364,7 @@
       background: #FFFCFA; cursor: pointer; transition: all 0.15s;
     }
     .task-item.done { background: #F4FBF8; border-color: #BFEBD9; }
+    .task-item.locked { opacity: 0.78; }
     .task-check {
       width: 24px; height: 24px; border-radius: 8px; border: 2px solid #D9C9C0;
       display: flex; align-items: center; justify-content: center;
@@ -363,6 +379,7 @@
       border: none; background: #FFF3CC; color: #9A6700; font-size: 11px;
       font-weight: 800; padding: 6px 8px; border-radius: 10px; cursor: pointer; flex-shrink: 0;
     }
+    .task-mom-btns { display: flex; gap: 4px; flex-shrink: 0; }
 
     .stamp-btn {
       width: 100%; padding: 13px; border-radius: 16px; border: 2px dashed var(--pink);
@@ -379,12 +396,12 @@
       border: 1.5px solid #FFD6E2;
     }
     .msg-input-row { display: flex; gap: 8px; align-items: center; }
-    .input, .textarea {
+    .input, .textarea, .select {
       width: 100%; border: 1.5px solid var(--border); border-radius: 12px;
       padding: 9px 11px; font-size: 13px; font-family: inherit;
       color: var(--text); background: #fff; outline: none;
     }
-    .input:focus, .textarea:focus { border-color: var(--pink); }
+    .input:focus, .textarea:focus, .select:focus { border-color: var(--pink); }
 
     .habit-list { display: flex; flex-direction: column; gap: 8px; }
     .habit-item {
@@ -392,6 +409,7 @@
       gap: 8px; padding: 10px 12px; border-radius: 14px;
       background: #FFFCFA; border: 1.5px solid var(--border);
     }
+    .habit-item.locked { opacity: 0.72; }
     .habit-text { font-size: 13px; font-weight: 800; flex: 1; }
     .habit-actions { display: flex; align-items: center; gap: 6px; }
     .habit-count { min-width: 24px; text-align: center; font-size: 13px; font-weight: 900; color: var(--muted); }
@@ -524,11 +542,13 @@
     <div class="date-bar">
       <button class="date-btn" onclick="changeDate(-1)">‹</button>
       <div class="date-label">
-        <span id="dateLabelText">12/31 (목)</span>
+        <span id="dateLabelText">1/1 (금)</span>
         <span id="todayChip" class="today-chip">오늘</span>
       </div>
       <button class="date-btn" onclick="changeDate(1)">›</button>
     </div>
+
+    <div id="stampLockBanner" class="lock-banner">🔒 엄마 확인 도장이 완료되어 수정할 수 없어요!</div>
 
     <section id="tab-home" class="tab-panel active">
       <div class="card avatar-card">
@@ -582,9 +602,26 @@
       <div class="card">
         <div class="card-header">
           <div class="card-title">✅ 오늘의 공부 체크리스트</div>
-          <div class="card-sub">1분당 최대 3건 체크</div>
+          <div class="card-sub">1분당 최대 4건 (5건 이상 불가)</div>
         </div>
         <div id="taskList" class="task-list"></div>
+
+        <div id="momTaskAddBox" class="hidden" style="margin-top:12px; padding-top:10px; border-top:1px dashed var(--border);">
+          <div style="font-size:12px;font-weight:800;color:var(--pink-dark);margin-bottom:6px;">엄마 모드: 공부 리스트 추가</div>
+          <div class="add-row">
+            <input id="newTaskCat" class="input" type="text" placeholder="과목 (예: 수학)" style="width:90px;" />
+            <input id="newTaskTitle" class="input" type="text" placeholder="공부 항목 이름" />
+          </div>
+          <div class="add-row" style="margin-top:6px;">
+            <select id="newTaskDayType" class="select">
+              <option value="all">매일</option>
+              <option value="weekday">평일만</option>
+              <option value="weekend">주말만</option>
+            </select>
+            <button class="btn btn-sm btn-mint" style="flex-shrink:0;" onclick="addTaskTemplate()">추가</button>
+          </div>
+        </div>
+
         <button id="momStampBtn" class="stamp-btn" onclick="toggleMomStamp()">
           💮 엄마 확인 도장 받기 (+3⭐)
         </button>
@@ -729,6 +766,23 @@
     </div>
   </div>
 
+  <div id="editTaskModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-title">✏️ 공부 항목 수정</div>
+      <input id="editTaskCat" class="input" type="text" placeholder="과목" style="margin-bottom:8px;" />
+      <input id="editTaskTitle" class="input" type="text" placeholder="공부 항목 이름" style="margin-bottom:8px;" />
+      <select id="editTaskDayType" class="select">
+        <option value="all">매일</option>
+        <option value="weekday">평일만</option>
+        <option value="weekend">주말만</option>
+      </select>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeModal('editTaskModal')">취소</button>
+        <button class="btn btn-mint" onclick="saveEditedTask()">저장</button>
+      </div>
+    </div>
+  </div>
+
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
@@ -743,7 +797,7 @@
       appId: "1:388397902444:web:801da20f7a6bdbf53cc649"
     };
 
-    const STORAGE_KEY = 'ddoeul_planner_v2';
+    const STORAGE_KEY = 'ddoeul_planner_v3';
     const CHANNEL_NAME = 'ddoeul_planner_sync';
     const FIREBASE_PATH = 'ddoeul_planner_state';
     const channel = (typeof BroadcastChannel !== 'undefined') ? new BroadcastChannel(CHANNEL_NAME) : null;
@@ -783,7 +837,6 @@
         firebaseRef = firebase.database().ref(FIREBASE_PATH);
         setSyncPill(false, '● 연결 중...');
 
-        // 5초 안에 응답이 없으면 안내 문구 전환 (기능은 로컬로 정상 작동)
         syncTimeoutId = setTimeout(() => {
           const pill = document.getElementById('syncPill');
           if (pill && pill.textContent === '● 연결 중...') {
@@ -804,7 +857,7 @@
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
           renderAll();
           isRemoteUpdate = false;
-        }, (err) => {
+        }, () => {
           if (syncTimeoutId) { clearTimeout(syncTimeoutId); syncTimeoutId = null; }
           setSyncPill(false, '● 동기화 오류');
         });
@@ -813,7 +866,8 @@
       }
     }
 
-    const CHECK_LIMIT_MAX = 3;
+    // 1분 안에 5건 이상 누르면 안 되게 (최대 4건 허용)
+    const CHECK_LIMIT_MAX = 4;
     const CHECK_LIMIT_WINDOW = 60000;
 
     function canCheckNow() {
@@ -828,7 +882,7 @@
       times = times.filter(t => now - t < CHECK_LIMIT_WINDOW);
       if (times.length >= CHECK_LIMIT_MAX) {
         const waitSec = Math.ceil((CHECK_LIMIT_WINDOW - (now - times[0])) / 1000);
-        showToast(`천천히 공부하고 체크해요! (${waitSec}초 뒤에 다시 할 수 있어요)`);
+        showToast(`장난은 안 돼요! 1분 안에 5건 이상 누를 수 없어요. (${waitSec}초 뒤 가능)`);
         return false;
       }
       times.push(now);
@@ -854,6 +908,21 @@
       6: []
     };
 
+    const DEFAULT_TASK_TEMPLATES = [
+      { id: 'eng_wk', cat: '영어', title: '평일 영어숙제', dayType: 'weekday' },
+      { id: 'eng_book', cat: '영어', title: '주말 영어원서읽기', dayType: 'weekend' },
+      { id: 'eng_music', cat: '영어', title: '뮤지컬영어녹음', dayType: 'weekend' },
+      { id: 'math_op1', cat: '수학(연산)', title: '연산 4분 1권', dayType: 'all', timer: 1 },
+      { id: 'math_op2', cat: '수학(연산)', title: '연산 4분 2권', dayType: 'all', timer: 2 },
+      { id: 'math_op3', cat: '수학(연산)', title: '연산 4분 3권', dayType: 'all', timer: 3 },
+      { id: 'math_w', cat: '수학(3-2)', title: '우공비 2~3장', dayType: 'all' },
+      { id: 'math_b', cat: '수학(3-2)', title: '바빠문장제 2장', dayType: 'all' },
+      { id: 'math_g', cat: '수학(3-2)', title: '기적의 계산법 1장', dayType: 'all' },
+      { id: 'math_frac', cat: '수학(3-2)', title: '바쁜 분수', dayType: 'all' },
+      { id: 'lit', cat: '문해력', title: '문해력 1~2장', dayType: 'all' },
+      { id: 'read_hist', cat: '독해', title: '1일1독해_한국사', dayType: 'all' }
+    ];
+
     const DEFAULT_HABITS = [
       { id: 'h1', title: '밥을 남김없이 먹었나요?', pts: 1 },
       { id: 'h2', title: '아침 이불/잠옷 정리했나요?', pts: 1 },
@@ -874,10 +943,27 @@
       return {
         pin: '1234',
         days: {},
+        taskTemplates: DEFAULT_TASK_TEMPLATES.map(t => ({ ...t })),
         habits: DEFAULT_HABITS.map(h => ({ ...h })),
         rewards: DEFAULT_REWARDS.map(r => ({ ...r })),
         messages: []
       };
+    }
+
+    function ensureNewDefaultTasks(list) {
+      const result = Array.isArray(list) && list.length
+        ? list.map(t => ({ ...t }))
+        : DEFAULT_TASK_TEMPLATES.map(t => ({ ...t }));
+      const required = [
+        { id: 'math_frac', cat: '수학(3-2)', title: '바쁜 분수', dayType: 'all' },
+        { id: 'read_hist', cat: '독해', title: '1일1독해_한국사', dayType: 'all' }
+      ];
+      required.forEach(req => {
+        if (!result.some(t => t.id === req.id || t.title === req.title)) {
+          result.push(req);
+        }
+      });
+      return result;
     }
 
     function normalizeState(parsed) {
@@ -899,6 +985,7 @@
       return {
         ...getDefaultState(),
         ...safe,
+        taskTemplates: ensureNewDefaultTasks(safe.taskTemplates),
         habits: Array.isArray(safe.habits) && safe.habits.length ? safe.habits : DEFAULT_HABITS.map(h => ({ ...h })),
         rewards: Array.isArray(safe.rewards) ? safe.rewards : DEFAULT_REWARDS.map(r => ({ ...r })),
         messages: Array.isArray(safe.messages) ? safe.messages : [],
@@ -908,7 +995,7 @@
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('ddoeul_planner_v1');
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('ddoeul_planner_v2') || localStorage.getItem('ddoeul_planner_v1');
         if (!raw) return getDefaultState();
         return normalizeState(JSON.parse(raw));
       } catch (e) {
@@ -919,6 +1006,7 @@
     let state = loadState();
     let momMode = false;
     let currentDateStr = toDateStr(new Date());
+    let editingTaskId = null;
 
     function saveState(broadcast = true) {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -954,9 +1042,7 @@
     }
 
     function getDayData(dateStr) {
-      if (!state.days || typeof state.days !== 'object') {
-        state.days = {};
-      }
+      if (!state.days || typeof state.days !== 'object') state.days = {};
       if (!state.days[dateStr] || typeof state.days[dateStr] !== 'object') {
         state.days[dateStr] = { tasks: {}, academies: {}, habits: {}, momStamp: false };
       }
@@ -967,24 +1053,20 @@
       return d;
     }
 
+    function isDayLocked(dateStr) {
+      const d = getDayData(dateStr);
+      return !!d.momStamp && !momMode;
+    }
+
     function getTasksForDate(dateStr) {
       const dow = parseDateStr(dateStr).getDay();
       const isWeekend = (dow === 0 || dow === 6);
-      const tasks = [];
-      if (!isWeekend) {
-        tasks.push({ id: 'eng_wk', cat: '영어', title: '평일 영어숙제' });
-      } else {
-        tasks.push({ id: 'eng_book', cat: '영어', title: '주말 영어원서읽기' });
-        tasks.push({ id: 'eng_music', cat: '영어', title: '뮤지컬영어녹음' });
-      }
-      tasks.push({ id: 'math_op1', cat: '수학(연산)', title: '연산 4분 1권', timer: 1 });
-      tasks.push({ id: 'math_op2', cat: '수학(연산)', title: '연산 4분 2권', timer: 2 });
-      tasks.push({ id: 'math_op3', cat: '수학(연산)', title: '연산 4분 3권', timer: 3 });
-      tasks.push({ id: 'math_w', cat: '수학(3-2)', title: '우공비 2~3장' });
-      tasks.push({ id: 'math_b', cat: '수학(3-2)', title: '바빠문장제 2장' });
-      tasks.push({ id: 'math_g', cat: '수학(3-2)', title: '기적의 계산법 1장' });
-      tasks.push({ id: 'lit', cat: '문해력', title: '문해력 1~2장' });
-      return tasks;
+      const list = Array.isArray(state.taskTemplates) ? state.taskTemplates : DEFAULT_TASK_TEMPLATES;
+      return list.filter(t => {
+        if (t.dayType === 'weekday') return !isWeekend;
+        if (t.dayType === 'weekend') return isWeekend;
+        return true;
+      });
     }
 
     function computeTotalStars() {
@@ -994,14 +1076,11 @@
       Object.keys(state.days).forEach(dateStr => {
         const d = state.days[dateStr];
         if (!d) return;
-        const tasks = d.tasks || {};
-        Object.values(tasks).forEach(v => { if (v) total += 1; });
-        const acads = d.academies || {};
-        Object.values(acads).forEach(v => { if (v) total += 1; });
+        Object.values(d.tasks || {}).forEach(v => { if (v) total += 1; });
+        Object.values(d.academies || {}).forEach(v => { if (v) total += 1; });
         if (d.momStamp) total += 3;
-        const habits = d.habits || {};
-        Object.keys(habits).forEach(hid => {
-          const cnt = habits[hid] || 0;
+        Object.keys(d.habits || {}).forEach(hid => {
+          const cnt = d.habits[hid] || 0;
           const pts = (habitMap[hid] !== undefined) ? habitMap[hid] : 0;
           total += cnt * pts;
         });
@@ -1014,7 +1093,7 @@
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(el._t);
-      el._t = setTimeout(() => el.classList.remove('show'), 2200);
+      el._t = setTimeout(() => el.classList.remove('show'), 2300);
     }
 
     function playChime() {
@@ -1122,6 +1201,10 @@
     }
 
     function toggleTask(id, ev) {
+      if (isDayLocked(currentDateStr)) {
+        showToast('엄마 확인 도장을 받아서 수정할 수 없어요!');
+        return;
+      }
       const d = getDayData(currentDateStr);
       const willCheck = !d.tasks[id];
       if (willCheck && !canCheckNow()) return;
@@ -1135,7 +1218,68 @@
       renderAll();
     }
 
+    function addTaskTemplate() {
+      const cat = document.getElementById('newTaskCat').value.trim() || '기타';
+      const title = document.getElementById('newTaskTitle').value.trim();
+      const dayType = document.getElementById('newTaskDayType').value || 'all';
+      if (!title) {
+        showToast('공부 항목 이름을 입력해 주세요.');
+        return;
+      }
+      state.taskTemplates.push({
+        id: 't_' + Date.now(),
+        cat,
+        title,
+        dayType
+      });
+      document.getElementById('newTaskTitle').value = '';
+      saveState();
+      showToast('공부 항목이 추가되었어요!');
+      renderAll();
+    }
+
+    function openEditTaskModal(id) {
+      const t = state.taskTemplates.find(x => x.id === id);
+      if (!t) return;
+      editingTaskId = id;
+      document.getElementById('editTaskCat').value = t.cat || '';
+      document.getElementById('editTaskTitle').value = t.title || '';
+      document.getElementById('editTaskDayType').value = t.dayType || 'all';
+      openModal('editTaskModal');
+    }
+
+    function saveEditedTask() {
+      const t = state.taskTemplates.find(x => x.id === editingTaskId);
+      if (!t) return;
+      const cat = document.getElementById('editTaskCat').value.trim() || '기타';
+      const title = document.getElementById('editTaskTitle').value.trim();
+      const dayType = document.getElementById('editTaskDayType').value || 'all';
+      if (!title) {
+        showToast('공부 항목 이름을 입력해 주세요.');
+        return;
+      }
+      t.cat = cat;
+      t.title = title;
+      t.dayType = dayType;
+      saveState();
+      closeModal('editTaskModal');
+      showToast('공부 항목이 수정되었어요!');
+      renderAll();
+    }
+
+    function deleteTaskTemplate(id) {
+      if (!confirm('이 공부 항목을 삭제할까요?')) return;
+      state.taskTemplates = state.taskTemplates.filter(t => t.id !== id);
+      saveState();
+      showToast('공부 항목이 삭제되었어요.');
+      renderAll();
+    }
+
     function toggleAcademy(name, ev) {
+      if (isDayLocked(currentDateStr)) {
+        showToast('엄마 확인 도장을 받아서 수정할 수 없어요!');
+        return;
+      }
       const d = getDayData(currentDateStr);
       const willCheck = !d.academies[name];
       if (willCheck && !canCheckNow()) return;
@@ -1161,12 +1305,18 @@
       if (d.momStamp) {
         playChime();
         launchConfetti();
-        showToast('엄마 확인 도장 쾅! ⭐ +3');
+        showToast('엄마 확인 도장 쾅! ⭐ +3 (이제 수정 잠김)');
+      } else {
+        showToast('엄마 확인 도장이 취소되어 다시 수정할 수 있어요.');
       }
       renderAll();
     }
 
     function adjustHabit(id, delta) {
+      if (isDayLocked(currentDateStr)) {
+        showToast('엄마 확인 도장을 받아서 수정할 수 없어요!');
+        return;
+      }
       const d = getDayData(currentDateStr);
       const next = (d.habits[id] || 0) + delta;
       d.habits[id] = Math.max(0, next);
@@ -1302,10 +1452,12 @@
           playChime();
           launchConfetti();
           const d = getDayData(currentDateStr);
-          d.tasks['math_op' + timerBook] = true;
-          saveState();
-          renderAll();
-          alert(`연산 ${timerBook}권 4분 완료! 자동으로 체크했어요 🎉`);
+          if (!d.momStamp) {
+            d.tasks['math_op' + timerBook] = true;
+            saveState();
+            renderAll();
+          }
+          alert(`연산 ${timerBook}권 4분 완료! 🎉`);
         }
       }, 1000);
     }
@@ -1324,6 +1476,7 @@
       banner.classList.toggle('active', momMode);
       toggleBtn.classList.toggle('unlocked', momMode);
       toggleLabel.textContent = momMode ? '🔓 엄마 모드 ON' : '🔒 엄마 모드';
+      document.getElementById('momTaskAddBox').classList.toggle('hidden', !momMode);
       document.getElementById('momHabitAddBox').classList.toggle('hidden', !momMode);
       document.getElementById('momRewardAddBox').classList.toggle('hidden', !momMode);
       document.getElementById('momResetBox').classList.toggle('hidden', !momMode);
@@ -1369,6 +1522,10 @@
       document.getElementById('dateLabelText').textContent = `${dObj.getMonth() + 1}/${dObj.getDate()} (${dayNames[dObj.getDay()]})`;
       document.getElementById('todayChip').style.display = (currentDateStr === toDateStr(new Date())) ? 'inline-block' : 'none';
 
+      const dayData = getDayData(currentDateStr);
+      const locked = isDayLocked(currentDateStr);
+      document.getElementById('stampLockBanner').classList.toggle('show', locked);
+
       const totalStars = computeTotalStars();
       let curLv = LEVELS[0];
       for (const lv of LEVELS) {
@@ -1384,8 +1541,6 @@
       document.getElementById('avatarProgText').textContent = `${totalStars} / ${curLv.max}`;
       document.getElementById('avatarNextText').textContent = curLv.lv === 5 ? '최고 레벨 달성!' : `다음 레벨까지 ${Math.max(0, curLv.max - totalStars)}개!`;
 
-      const dayData = getDayData(currentDateStr);
-
       const acads = ACADEMY_BY_DAY[dObj.getDay()] || [];
       const acadGrid = document.getElementById('academyGrid');
       if (!acads.length) {
@@ -1393,7 +1548,7 @@
       } else {
         acadGrid.innerHTML = acads.map(name => {
           const done = !!dayData.academies[name];
-          return `<button class="academy-chip ${done ? 'done' : ''}" onclick="toggleAcademy('${name}', event)">${done ? '✅' : '🏫'} ${name}</button>`;
+          return `<button class="academy-chip ${done ? 'done' : ''} ${locked ? 'locked' : ''}" onclick="toggleAcademy('${name}', event)">${done ? '✅' : '🏫'} ${name}</button>`;
         }).join('');
       }
 
@@ -1404,13 +1559,19 @@
         const done = !!dayData.tasks[t.id];
         if (done) doneTasks++;
         return `
-          <div class="task-item ${done ? 'done' : ''}" onclick="toggleTask('${t.id}', event)">
+          <div class="task-item ${done ? 'done' : ''} ${locked ? 'locked' : ''}" onclick="toggleTask('${t.id}', event)">
             <div class="task-check">${done ? '✓' : ''}</div>
             <div class="task-body">
               <div class="task-cat">${t.cat}</div>
               <div class="task-title">${t.title}</div>
             </div>
             ${t.timer ? `<button class="timer-shortcut" onclick="event.stopPropagation(); openTimerForBook(${t.timer})">⏱ 4분</button>` : ''}
+            ${momMode ? `
+              <div class="task-mom-btns" onclick="event.stopPropagation()">
+                <button class="btn btn-sm btn-outline" onclick="openEditTaskModal('${t.id}')" title="수정">✏️</button>
+                <button class="btn btn-sm btn-danger" onclick="deleteTaskTemplate('${t.id}')" title="삭제">✕</button>
+              </div>
+            ` : ''}
           </div>
         `;
       }).join('');
@@ -1428,7 +1589,9 @@
 
       const stampBtn = document.getElementById('momStampBtn');
       stampBtn.classList.toggle('stamped', !!dayData.momStamp);
-      stampBtn.textContent = dayData.momStamp ? '💮 엄마 확인 완료! (+3⭐ 적립됨)' : '💮 엄마 확인 도장 받기 (+3⭐)';
+      stampBtn.textContent = dayData.momStamp
+        ? (momMode ? '💮 엄마 확인 완료! (다시 누르면 잠금 해제)' : '🔒 엄마 확인 완료! (+3⭐ 적립 · 수정 불가)')
+        : '💮 엄마 확인 도장 받기 (+3⭐)';
 
       const habitList = document.getElementById('habitList');
       habitList.innerHTML = state.habits.map(h => {
@@ -1436,7 +1599,7 @@
         const isNeg = h.pts < 0;
         const label = isNeg ? `${h.pts}` : `+${h.pts}`;
         return `
-          <div class="habit-item">
+          <div class="habit-item ${locked ? 'locked' : ''}">
             <div class="habit-text">${h.title}</div>
             <div class="habit-actions">
               <button class="habit-btn habit-minus" onclick="adjustHabit('${h.id}', -1)">-</button>
